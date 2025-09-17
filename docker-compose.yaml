@@ -1,0 +1,74 @@
+version: '3.8'
+services:
+  web:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./Backend/.env
+    volumes:
+      # Mount secret files so they are available in the container
+      - ./Backend/app/credentials/serviceAcc.json:/app/app/credentials/serviceAcc.json:ro
+      - ./Backend/app/credentials/fbAdminConfig.json:/app/app/credentials/fbAdminConfig.json:ro
+    ports:
+      - "5001:5000"
+    depends_on:
+      - cloud_sql_proxy
+      - redis
+    environment:
+      # Override the database host to point to the proxy container
+      DB_HOST: cloud_sql_proxy
+      REDISTOGO_URL: redis://redis:6379
+      GCS_CRED_PATH : /app/app/credentials/serviceAcc.json
+      FIREBASE_CRED_PATH: /app/app/credentials/fbAdminConfig.json
+    command: gunicorn --bind 0.0.0.0:5000 wsgi:app
+
+  worker:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./Backend/.env
+    volumes:
+      - ./Backend/app/credentials/serviceAcc.json:/app/app/credentials/serviceAcc.json:ro
+      - ./Backend/app/credentials/fbAdminConfig.json:/app/app/credentials/fbAdminConfig.json:ro
+    depends_on:
+      - cloud_sql_proxy
+      - redis
+    environment:
+      DB_HOST: cloud_sql_proxy
+      REDISTOGO_URL: redis://redis:6379
+      GCS_CRED_PATH : /app/app/credentials/serviceAcc.json
+      FIREBASE_CRED_PATH: /app/app/credentials/fbAdminConfig.json
+    command: python worker.py
+    deploy:
+      replicas: 1
+
+
+  cloud_sql_proxy:
+    image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.3
+    volumes:
+      - ./Backend/app/credentials/serviceAcc.json:/secrets/serviceAcc.json:ro
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    command: >
+      --address=0.0.0.0
+      --credentials-file=/secrets/serviceAcc.json
+      particle-450013:europe-west2:particle1
+
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+
+  frontend:
+      build: ./Frontend/
+      ports:
+        - "5173:80"
+      depends_on:
+        - web 
+
+networks:
+  default:
+    name: backend_network

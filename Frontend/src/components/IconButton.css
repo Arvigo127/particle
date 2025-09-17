@@ -1,0 +1,115 @@
+/*settings and user button*/
+.icon-button {
+    background-color: #0043ce;
+    border: none;
+    border-radius: 50%; /* Keep the button circular */
+    width: 40px; /* Circle size */
+    height: 40px; 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .icon-button:hover {
+    background-color: #0033a0;
+  }
+  
+  .icon {
+    filter: invert(1);
+    width: 25px; 
+    height: 25px; 
+  }
+  
+  /* favorite and download button */
+.favorite-button {
+  position: absolute;
+  top: 10px; 
+  right: 9px; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.favorite-button img {
+  width: 25px; 
+  height: 25px;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(74%) saturate(3099%) hue-rotate(209deg) brightness(98%) contrast(102%); /* Makes the icon blue */
+}
+
+.favorite-button:hover img {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(99%) saturate(748%) hue-rotate(201deg) brightness(97%) contrast(101%);
+  transform: scale(1.2); 
+}
+
+.download-button {
+  position: absolute;
+  bottom: 10px; 
+  right: 10px; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.download-button img {
+  width: 30px; 
+  height: 30px;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(74%) saturate(3099%) hue-rotate(209deg) brightness(98%) contrast(102%); /* Makes the icon blue */
+}
+
+.download-button:hover img {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(99%) saturate(748%) hue-rotate(201deg) brightness(97%) contrast(101%);
+  transform: scale(1.2);
+}
+
+/*user button dropdown*/
+/* Container for user button and dropdown */
+.user-button-container {
+  position: relative; 
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 120%;       
+  transform: translateX(-37.5%);    
+  display: flex;        
+  flex-direction: column;
+  background-color: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  padding: 8px 12px;
+  z-index: 999;        
+}
+
+.account-button,
+.logout-button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.account-button:hover,
+.logout-button:hover {
+  background: #f2f2f2;
+}
+
+.user-dropdown .logout-button {
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+/* Logout button */
+.logout-button {
+    background: none;
+    border: none;
+    font-weight: normal; 
+    cursor: pointer;
+    padding: 6px 30px;
+    border-radius: 4px;
+}

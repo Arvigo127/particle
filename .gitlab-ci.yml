@@ -1,0 +1,21 @@
+image: python:3.11-slim
+
+stages:
+  - test
+
+
+test:
+  stage:
+    test 
+  script:
+    - cd Backend/
+    - pip install --no-cache-dir torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+    - pip install -r requirements.txt
+    - pip install urllib3==1.26.15
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+  tags:
+    - particle

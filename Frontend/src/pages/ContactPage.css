@@ -1,0 +1,27 @@
+/* ContactPage.css */
+.contact-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: center;
+  }
+  
+  .contact-page h2 {
+    color: #0043ce; /* brand color */
+    margin-bottom: 20px;
+  }
+  
+  .contact-info p {
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  .qr-container {
+    margin-top: 20px;
+  }
+  .qr-container img {
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+  }
+  

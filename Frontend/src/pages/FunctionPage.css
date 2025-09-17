@@ -1,0 +1,209 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+.function-page,
+.function-page * {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* function-page base styles */
+.function-page {
+  padding-top: 8.125rem;
+  background: #d0e2ff;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: background-color 0.5s ease-in-out; /* Smooth transition */
+}
+
+/* Activated green page mode */
+.function-page-green {
+  background: #defbe6 !important; /* override the base background */
+}
+
+/* Make all buttons green within .function-page-green */
+.function-page-green .icon-button,
+.function-page-green .transform-button,
+.function-page-green .play-button,
+.function-page-green .control-button,
+.function-page-green .progress-bar,
+.function-page-green .progress-bar::-webkit-slider-thumb,
+.function-page-green .toggle-button,
+.function-page-green .update-button{
+  background: #0e6027 !important;
+}
+
+.function-page-green .switch-option.active {
+  background: #0e6027 !important;
+}
+
+.function-page-green h2,
+.function-page-green h3,
+.function-page-green label,
+.function-page-green .logo-text {
+  color: #0e6027 !important;
+}
+
+/* 🌿 Convert icons (SVGs) originally blue */
+.function-page-green .radio-icon,
+.function-page-green .podcast-player-container svg,
+.function-page-green .download-button img,
+.function-page-green .sidebar-history-icon,
+.function-page-green .logo-image {
+  filter: invert(29%) sepia(15%) saturate(2223%) hue-rotate(86deg) brightness(93%) contrast(95%) !important;
+}
+
+.function-page-green .control-button:hover,
+.function-page-green .play-button:hover,
+.function-page-green .icon-button:hover,
+.function-page-green .transform-button:hover,
+.function-page-green .toggle-button:hover,
+.function-page-green .update-button:hover{  /*toggle button is the close history button*/
+  background: #044317 !important;
+}
+
+main {
+  margin: 20px;
+  padding: 20px;
+  position: relative; /* Enables positioning for child elements */
+}
+
+.main-container {
+  display: flex; /* Align ContentSwitcher and ArticleDisplay horizontally */
+  gap: 3rem; /* Increase the spacing between the two components */
+  width: 100%; /* Ensure it takes the full width of the page */
+}
+
+.content-switcher {
+  flex: 1; /* Allow ContentSwitcher to take up available space */
+  max-width: 50%; /* Slightly reduce ContentSwitcher's width */
+}
+
+.article-container {
+  flex: 1; /* Allow ArticleDisplay to take up remaining space */
+  max-width: 50%; /* Slightly increase ArticleDisplay's width */
+  height: auto; /* Adjust to fit content */
+}
+.debug-info {
+  display: block !important;
+}
+
+/* New Notification Styles */
+.notification {
+  position: absolute;
+  top: 15rem; 
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 98, 254, 0.9);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 400;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  text-align: center;
+  z-index: 1000;
+  max-width: 80%;
+  animation: notificationAppear 0.3s forwards, notificationPulse 2s 0.5s infinite;
+}
+
+@keyframes notificationAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes notificationPulse {
+  0% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(66, 153, 225, 0.4);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Green mode variant */
+.function-page-green .notification {
+  background: #1a543f; /* Darker green background */
+  border-left: 5px solid #38a169; /* Green accent border */
+}
+
+/* Green mode pulse animation adjustment */
+.function-page-green .notification {
+  animation: notificationAppear 0.3s forwards, greenNotificationPulse 2s 0.5s infinite;
+}
+
+@keyframes greenNotificationPulse {
+  0% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(56, 161, 105, 0.4);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+}
+
+
+/* Dark Mode override */
+.function-page-dark {
+  background: #161616 !important; /* main background */
+}
+
+.function-page-dark .header {
+  background-color: #262626 !important;
+  border-bottom: 1px solid #393939 !important;
+}
+
+.function-page-dark .logo-text {
+  color: #fff !important;
+}
+
+.function-page-dark .nav-bar button {
+  color: #ccc !important; 
+}
+.function-page-dark .nav-bar button:hover {
+  color: #fff !important;
+}
+
+.function-page-dark .logo-container svg rect {
+  fill: #ffffff !important;
+}
+
+.function-page-dark .logo-image {
+  filter: invert(100%) !important;
+}
+
+.function-page-dark .switch-options {
+  border: 1px solid #393939;
+}
+
+.function-page-green .logo-container svg rect {
+  fill: #0e6027 !important;
+}
+
+.function-page-dark .nav-bar button.active-tab {
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+}

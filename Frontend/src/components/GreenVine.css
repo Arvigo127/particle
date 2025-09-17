@@ -1,0 +1,124 @@
+.vine-container {
+    position: absolute;
+    left: 40.5rem;
+    top: 6.5rem;
+    height: 39rem;
+    width: 3rem;
+    transform: none;
+    z-index: 1;
+    pointer-events: none;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  .vine-left-path,
+  .vine-right-path {
+    position: absolute;
+    top: 0;
+    width: 500px;
+    height: 80px;
+    z-index: 1;
+    overflow: visible;
+  }
+  
+  .vine-left-path {
+    left: calc(50% - 500px);
+  }
+  
+  .vine-right-path {
+    left: 50%;
+  }
+  
+  .vine-path-line {
+    fill: none;
+    stroke: #8B4513;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  
+  .vine-stem {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 102%;
+    background-color: #8B4513;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    transition: background-color 0.5s ease;
+    z-index: 1;
+  }
+  
+  .vine-leaf {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background-color: #38a169;
+    opacity: 0;
+    border-radius: 10px 0 10px 0;
+    transform-origin: center center;
+    transition: opacity 0.5s ease;
+    will-change: transform;
+    z-index: 2;
+  }
+  
+  .vine-leaf.left {
+    left: calc(50% - 20px);
+    transform: rotate(-30deg);
+    border-radius: 10px 0 10px 0;
+    transform-origin: right bottom;
+  }
+  
+  .vine-leaf.right {
+    left: 50%;
+    transform: rotate(30deg);
+    border-radius: 0 10px 0 10px;
+    transform-origin: left bottom;
+  }
+  
+  .vine-leaf.growing {
+    opacity: 1;
+    animation: float 0.5s ease-in-out infinite alternate, sway 1s ease-in-out infinite alternate;
+  }
+  
+  .carbon-stats {
+    position: absolute;
+    top: -6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #defbe6;
+    border: 2px solid #0e6027;
+    border-radius: 8px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    min-width: 18rem;
+    text-align: center;
+    z-index: 4;
+    color: #0e6027;
+  }
+
+  .carbon-title {
+    font-size: 1rem;
+    color: #0e6027;
+    margin-bottom: 0.7rem;
+    font-weight: 500;
+  }
+  
+  .carbon-data {
+    display: flex;
+    color: #0e6027;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }  
+  
+  @keyframes sway {
+    0% { transform: rotate(-23deg); }
+    100% { transform: rotate(-37deg); }
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+  }
+  

@@ -1,0 +1,8 @@
+button {
+  all: unset; /* Remove all default button styles */
+}
+
+svg {
+  width: auto; /* Prevent any inherited width/height */
+  height: auto; /* Prevent any inherited width/height */
+}

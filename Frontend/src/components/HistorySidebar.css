@@ -1,0 +1,134 @@
+.history-sidebar {
+    position: fixed;
+    top: 80px; /* Adjust for fixed header */
+    right: 0;
+    width: 400px;
+    height: calc(100% - 80px); /* Fill the viewport minus header */
+    background-color: #f5f5f5;
+    border-left: 1px solid #ccc;
+    /*box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);*/
+    transform: translateX(100%); /* Start hidden off-screen to the right */
+    transition: transform 0.3s ease-in-out;
+    z-index: 9999; /* Ensure it overlays content */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Slide sidebar in when open */
+  .history-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  /* This button ONLY toggles the sidebar open/close */
+  .toggle-button {
+    margin: 10px;
+    padding: 10px 15px;
+    border: none;
+    background-color: #0043ce;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+  }
+  
+  .toggle-button:hover {
+    background-color: #0033a0;
+  }
+  
+  .sidebar-content {
+    flex: 1;
+    overflow-y: auto; /* Scroll if content is long */
+    padding: 10px;
+    max-height: 80vh;
+  }
+  
+  .error-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  
+  .no-history {
+    color: #555;
+    margin-top: 10px;
+  }
+  
+  .history-list {
+    max-height: 80vh; /* Prevents it from stretching infinitely */
+  }
+  
+  .history-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease; 
+    justify-content: space-between; 
+  }
+
+  .history-item:hover {
+    background-color: #d0d7e3; 
+  }
+
+   /* fix for centered test entry name */
+  .history-item span {
+    flex: 1;  /* Allows text to expand without centering */
+    text-align: left; /* Ensures left alignment */
+  }
+  
+  /* article and radio icons */
+  .sidebar-history-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+  
+  /*history search bar*/
+  .history-nickname {
+    font-size: 0.95rem;
+  }
+
+  .history-search {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-top: -20px;
+    border-bottom: 1px solid #ccc;
+    background-color: #fff;
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    filter: brightness(0) saturate(100%) invert(33%) sepia(7%) saturate(1022%) hue-rotate(191deg) brightness(94%) contrast(88%);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px;
+    font-size: 0.9rem;
+    background-color: transparent;
+}  
+
+/* Delete Button (Red Cross ❌) */
+.delete-button {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  color: #d9363e;
+}

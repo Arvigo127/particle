@@ -1,0 +1,178 @@
+.header {
+  transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 2rem;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: white;
+  z-index: 1000;
+}
+
+/* Logo section */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0; 
+}
+
+.logo-image {
+  width: 50px;
+  height: 50px;
+  filter: brightness(0) saturate(100%) invert(20%) sepia(89%) saturate(2441%) hue-rotate(213deg) brightness(90%) contrast(113%);
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 550;
+  color: #0043ce;
+}
+
+/* Navigation Bar */
+.nav-bar {
+  display: flex;
+  flex-grow: 1;
+  justify-content: center; 
+  gap: 2rem; 
+  margin-right: 0; 
+}
+
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem; 
+  flex-wrap: nowrap; 
+}
+
+.nav-bar li {
+  display: inline;
+}
+
+.nav-bar button {
+  font-size: 1rem;
+  color: #393939;
+  font-weight: 420;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-bar button:hover {
+  color: #002d9c;
+}
+
+/* Header buttons (e.g., user login/logout) */
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  white-space: nowrap; 
+}
+
+.login-button {
+  background: none;
+  border: none;
+  border-left: 1.5px solid #393939;
+  border-right: 1.5px solid #393939;
+  font-size: 1rem;
+  font-weight: 420;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: rgba(15, 98, 254, 0.1);
+}
+
+.login-button:focus {
+  outline: none;
+}
+
+.user-button-container {
+  flex-shrink: 0;
+}
+
+/* Parent <li> for the Contact item */
+.contact-nav-item {
+  position: relative; /* So the popup can be absolutely positioned */
+}
+
+.contact-nav-button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #393939;
+  font-weight: 450;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.contact-nav-button:hover {
+  color: #002d9c; /* same as your nav-bar button hover color */
+}
+
+/* The hidden pop-up container */
+.contact-popup {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  white-space: nowrap;
+  z-index: 999;
+}
+
+/* The link inside the pop-up */
+.contact-popup a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #393939;
+  font-weight: 450;
+}
+.contact-popup a:hover {
+  text-decoration: underline;
+}
+
+/* The icon for Instagram */
+.contact-insta-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.dark-toggle-button.active {
+  background-color: #f4f4f4; 
+}
+
+.dark-toggle-button.active .icon {
+  filter: brightness(0); 
+  transform: rotate(180deg);
+}
+
+.dark-toggle-button .icon {
+  transition: transform 0.4s ease;
+}
+
+.dark-toggle-button.active:hover {
+  background-color: #e0e0e0;
+}
+
+.nav-bar button.active-tab {
+  font-weight: 600;          /* make text bold */
+  color: #002d9c;             /* or a highlight color */
+  border-bottom: 2px solid #002d9c;
+}
+
